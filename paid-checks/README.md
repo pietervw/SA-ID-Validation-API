@@ -11,6 +11,7 @@ Full reference: [Paid checks API](https://checkid.co.za/api-documentation/paid-c
 Try them first with a test key (`ck_test_`). A test key spends no credits and checks nothing: sent a check's published test input, it answers with that check's sample report, marked SAMPLE.
 
 ```bash
+cd paid-checks
 export CHECKID_API_KEY="ck_test_..."
 
 # Node.js 18+
@@ -33,9 +34,11 @@ With a live key the same request runs a real, paid check on the ID number and na
 ## cURL
 
 ```bash
+# Make one key per check and keep it: a retry of this request reuses it.
+IDEMPOTENCY_KEY=$(uuidgen)
 curl -X POST https://api.checkid.co.za/api/v2/checks \
   -H "Authorization: Bearer ${CHECKID_API_KEY}" \
-  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Idempotency-Key: ${IDEMPOTENCY_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "type": "id_verification",
@@ -47,7 +50,7 @@ curl -X POST https://api.checkid.co.za/api/v2/checks \
   }'
 ```
 
-A retry with the same `Idempotency-Key` returns the first check and never charges twice. Use a new key for each new check.
+A retry with the same `Idempotency-Key` returns the first check and never charges twice. Use a new key for each new check. The scripts print the key they send: if a run fails before it shows the check, run it again with `IDEMPOTENCY_KEY` set to that key.
 
 ## Test inputs
 

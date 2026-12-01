@@ -30,8 +30,10 @@ async function main() {
   const credits = await (await call("/credits")).json();
   console.log(`Balance: ${credits.balance} credits. An ID verification costs ${credits.prices.id_verification}.`);
 
-  // One Idempotency-Key per check: keep it and send it again on a retry, so a check is never charged twice.
-  const idempotencyKey = randomUUID();
+  // One Idempotency-Key per check. If a run fails before you see the check, run again with
+  // IDEMPOTENCY_KEY set to the key printed below: it returns the first check and never charges twice.
+  const idempotencyKey = process.env.IDEMPOTENCY_KEY || randomUUID();
+  console.log(`Idempotency-Key: ${idempotencyKey}`);
   let check = await (await call("/checks", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },

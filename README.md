@@ -4,9 +4,9 @@
 
 Runnable examples for the [CheckID.co.za](https://checkid.co.za) South African ID validation API in C#, Python, PHP, Java, JavaScript, and cURL. Use them to validate SA ID numbers one at a time or in bulk from your own application.
 
-**What the API checks:** CheckID performs **structural validation, not a Home Affairs lookup**. It checks that a 13-digit South African ID number has a valid format, a real date of birth, a gender sequence, a citizenship indicator, and a correct Luhn checksum. It does not confirm that the ID number belongs to a real person, and it does not query any government database.
+**What the validation API (v1) checks:** CheckID performs **structural validation, not a Home Affairs lookup**. It checks that a 13-digit South African ID number has a valid format, a real date of birth, a gender sequence, a citizenship indicator, and a correct Luhn checksum. It does not confirm that the ID number belongs to a real person, and it does not query any government database.
 
-CheckID is built for POPIA-conscious teams: ID numbers sent to the API are validated and not stored.
+CheckID is built for POPIA-conscious teams: ID numbers sent to the validation API are validated and not stored.
 
 ## Links
 
@@ -62,7 +62,7 @@ For a step-by-step walkthrough, read the [CheckID developer guide](https://check
 
 ## Paid checks (API v2)
 
-The API also runs CheckID's paid checks (Home Affairs ID verification, Marital Status, Enhanced ID, director and company, vehicle, bank account and sanctions screening), paid with your account's report credits at the website's price. Each check returns JSON with a PDF report link. ID number validation above stays free and unchanged.
+The API also runs CheckID's paid checks (Home Affairs ID verification, Marital Status, Enhanced ID, director and company, vehicle, bank account and sanctions screening), paid with your account's report credits at the website's price. Each check returns JSON, with a PDF report link when the check has a report. ID number validation above stays free and unchanged.
 
 Node.js and Python examples, the test inputs and a cURL request are in [`paid-checks/`](paid-checks/). The full reference is the [Paid checks API](https://checkid.co.za/api-documentation/paid-checks) page.
 

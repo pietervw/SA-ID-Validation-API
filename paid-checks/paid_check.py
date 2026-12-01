@@ -38,8 +38,11 @@ def main():
     credits = call(session, "GET", "/credits").json()
     print(f"Balance: {credits['balance']} credits. An ID verification costs {credits['prices']['id_verification']}.")
 
-    # One Idempotency-Key per check: keep it and send it again on a retry, so a check is never charged twice.
-    check = call(session, "POST", "/checks", headers={"Idempotency-Key": str(uuid.uuid4())}, json={
+    # One Idempotency-Key per check. If a run fails before you see the check, run again with
+    # IDEMPOTENCY_KEY set to the key printed below: it returns the first check and never charges twice.
+    idempotency_key = os.environ.get("IDEMPOTENCY_KEY") or str(uuid.uuid4())
+    print(f"Idempotency-Key: {idempotency_key}")
+    check = call(session, "POST", "/checks", headers={"Idempotency-Key": idempotency_key}, json={
         "type": "id_verification",
         "id_number": TEST_ID_NUMBER,
         "first_names": "Thabo",
