@@ -20,6 +20,7 @@ CheckID is built for POPIA-conscious teams: ID numbers sent to the API are valid
 - [Links](#links)
 - [Quick start](#quick-start)
 - [Language examples](#language-examples)
+- [Paid checks (API v2)](#paid-checks-api-v2)
 - [API endpoints](#api-endpoints)
 - [Authentication](#authentication)
 - [Error handling](#error-handling)
@@ -58,6 +59,12 @@ Each example demonstrates:
 - Basic handling for `400 Bad Request` and `401 Unauthorized`
 
 For a step-by-step walkthrough, read the [CheckID developer guide](https://checkid.co.za/api-documentation/developers-guide).
+
+## Paid checks (API v2)
+
+The API also runs CheckID's paid checks (Home Affairs ID verification, Marital Status, Enhanced ID, director and company, vehicle, bank account and sanctions screening), paid with your account's report credits at the website's price. Each check returns JSON with a PDF report link. ID number validation above stays free and unchanged.
+
+Node.js and Python examples, the test inputs and a cURL request are in [`paid-checks/`](paid-checks/). The full reference is the [Paid checks API](https://checkid.co.za/api-documentation/paid-checks) page.
 
 ## API endpoints
 
